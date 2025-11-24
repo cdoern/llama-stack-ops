@@ -172,7 +172,11 @@ for repo in llama-stack-client-python llama-stack-client-typescript llama-stack;
   fi
 
   # Commit and push
-  git commit -q -am "Release candidate $VERSION"
+  if [ -n "$(git status --porcelain)" ]; then
+    git commit -q -am "Release candidate $VERSION"
+  else
+    echo "No changes to commit for $repo (version already bumped)"
+  fi
   git push -q origin "$RELEASE_BRANCH"
 
   # Verify branch exists remotely
@@ -239,7 +243,11 @@ for repo in llama-stack-client-python llama-stack-client-typescript llama-stack;
     fi
   fi
 
-  git commit -q -am "Release candidate $VERSION"
+  if [ -n "$(git status --porcelain)" ]; then
+    git commit -q -am "Release candidate $VERSION"
+  else
+    echo "No changes to commit for $repo (version already bumped)"
+  fi
   git push -q origin "$RELEASE_BRANCH"
 done
 

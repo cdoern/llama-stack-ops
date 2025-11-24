@@ -215,10 +215,14 @@ build_packages() {
       fi
     fi
 
-    if [ "$IS_DEV_BUILD" = "true" ]; then
-      git commit -am "Dev build $VERSION"
+    if [ -n "$(git status --porcelain)" ]; then
+      if [ "$IS_DEV_BUILD" = "true" ]; then
+        git commit -am "Dev build $VERSION"
+      else
+        git commit -am "Release candidate $VERSION"
+      fi
     else
-      git commit -am "Release candidate $VERSION"
+      echo "No changes to commit for $repo (version already bumped)"
     fi
     cd ..
   done
